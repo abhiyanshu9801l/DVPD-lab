@@ -1,0 +1,72 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, classification_report
+
+# Create dataset
+data = {
+    'Study_Hours': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    'Attendance': [40, 45, 50, 55, 60, 65, 70, 80, 85, 90],
+    'Result': ['Fail', 'Fail', 'Fail', 'Fail', 'Pass',
+               'Pass', 'Pass', 'Pass', 'Pass', 'Pass']
+}
+
+df = pd.DataFrame(data)
+
+# Separate features and target
+X = df[['Study_Hours', 'Attendance']]
+y = df['Result']
+
+# Split dataset into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Create Decision Tree model
+model = DecisionTreeClassifier(criterion='entropy', random_state=42)
+
+# Train the model
+model.fit(X_train, y_train)
+
+# Make predictions
+y_pred = model.predict(X_test)
+
+# Display predictions
+print("Actual Values:")
+print(y_test.values)
+
+print("\nPredicted Values:")
+print(y_pred)
+
+# Calculate accuracy
+print("\nAccuracy:", accuracy_score(y_test, y_pred))
+
+# Classification report
+print("\nClassification Report:")
+print(classification_report(y_test, y_pred, zero_division=0))
+
+# Visualize Decision Tree
+plt.figure(figsize=(12, 7))
+plot_tree(
+    model,
+    feature_names=['Study_Hours', 'Attendance'],
+    class_names=model.classes_,
+    filled=True,
+    rounded=True
+)
+plt.title("Decision Tree Classification")
+plt.show()
+
+# Predict for a new student
+new_student = pd.DataFrame({
+    'Study_Hours': [6],
+    'Attendance': [75]
+})
+
+prediction = model.predict(new_student)
+
+print("\nNew Student Result:", prediction[0])
+
+# Create Decision Tree:
+DecisionTreeClassifier(criterion='entropy', random_state=42)
